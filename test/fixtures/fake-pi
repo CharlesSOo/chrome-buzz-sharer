@@ -1,0 +1,18 @@
+#!/usr/bin/env bun
+import { record } from "./record.ts";
+
+const { argv } = record("pi");
+if (argv[0] === "--version") {
+  console.log("9.9.9");
+  process.exit(0);
+}
+if (argv[0] === "--help") {
+  console.log("--print -p --no-session --no-tools --system-prompt --model --no-context-files --no-skills --no-prompt-templates");
+  process.exit(0);
+}
+if (process.env.FAKE_PI_SLEEP_MS) await Bun.sleep(Number(process.env.FAKE_PI_SLEEP_MS));
+if (process.env.FAKE_PI_FAIL) {
+  process.stderr.write("Error: No models available. Run `pi auth login`.\n");
+  process.exit(1);
+}
+console.log("Fake gist.\n- point one\n- point two");

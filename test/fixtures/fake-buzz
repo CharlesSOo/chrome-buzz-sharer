@@ -1,0 +1,36 @@
+#!/usr/bin/env bun
+import { record } from "./record.ts";
+
+const { argv } = record("buzz");
+const fail = process.env.FAKE_BUZZ_FAIL;
+const cmd = argv.slice(0, 2).join(" ");
+
+if (fail && (fail === "all" || cmd === fail)) {
+  process.stderr.write(JSON.stringify({ error: "auth_error", message: "auth error: no credentials for http://localhost:3000" }) + "\n");
+  process.exit(3);
+}
+
+const channels = [
+  { channel_id: "11111111-1111-4111-8111-111111111111", name: "gen_frontier", visibility: "public", archived: false },
+  { channel_id: "22222222-2222-4222-8222-222222222222", name: "gen_frontier_archive", visibility: "private", archived: false },
+  { channel_id: "33333333-3333-4333-8333-333333333333", name: "random", visibility: "public", archived: false },
+];
+
+if (cmd === "users get") {
+  console.log(JSON.stringify([{ display_name: "Test User", pubkey: "ab".repeat(32) }]));
+} else if (cmd === "channels list") {
+  console.log(JSON.stringify(channels.map(({ channel_id, name }) => ({ channel_id, name }))));
+} else if (cmd === "channels search") {
+  const q = (argv.find((a) => a.startsWith("--query="))?.slice(8) ?? "").toLowerCase();
+  const exact = argv.includes("--exact");
+  console.log(JSON.stringify(channels.filter((c) => (exact ? c.name === q : c.name.includes(q)))));
+} else if (cmd === "messages send") {
+  if (process.env.FAKE_BUZZ_REJECT) {
+    console.log(JSON.stringify({ event_id: "", accepted: false, message: "blocked: rate limited" }));
+  } else {
+    console.log(JSON.stringify({ event_id: "e".repeat(64), accepted: true, message: "" }));
+  }
+} else {
+  process.stderr.write(JSON.stringify({ error: "usage", message: `fake buzz: unknown command ${cmd}` }) + "\n");
+  process.exit(1);
+}

@@ -1,0 +1,28 @@
+{
+  "name": "chrome-buzz-sharer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that shares the current page, selection or link to a Buzz channel, with an optional local AI summary from Pi.",
+  "scripts": {
+    "build": "bun run build:extension && bun run build:host",
+    "build:extension": "bun scripts/build-extension.ts",
+    "build:host": "bun build src/host/main.ts --compile --outfile build/buzz-sharer-host",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "install-host": "bun scripts/install-host.ts",
+    "uninstall-host": "bun scripts/uninstall-host.ts",
+    "gen-key": "bun scripts/gen-key.ts",
+    "e2e": "bun e2e/run.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/chrome": "latest",
+    "happy-dom": "^21.0.4",
+    "playwright": "1.65.2",
+    "typescript": "^5.6.0"
+  }
+}

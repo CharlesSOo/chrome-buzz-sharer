@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Buzz Sharer</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main>
+      <div class="row">
+        <h1 class="grow">Send to Buzz</h1>
+        <a id="open-options" href="#" class="hint">Settings</a>
+      </div>
+
+      <section id="empty" class="card empty">
+        Click the Buzz Sharer toolbar button (Alt+Shift+B) or right-click a page, selection or link and choose
+        "Send … to Buzz" to capture it.
+      </section>
+
+      <section id="captured" class="card" hidden>
+        <div class="row" style="margin-bottom: 6px">
+          <span id="kind" class="badge"></span>
+          <span id="captured-at" class="hint grow" style="margin: 0"></span>
+        </div>
+        <div id="title" class="page-title"></div>
+        <div id="url" class="page-url"></div>
+        <p id="note" class="hint" hidden></p>
+      </section>
+
+      <form id="form" hidden>
+        <div id="tweet-block" style="margin-bottom: 12px" hidden>
+          <label for="tweet">Post (Markdown, posted as the message body)</label>
+          <textarea id="tweet" rows="10" spellcheck="false"></textarea>
+        </div>
+
+        <div id="selection-block" style="margin-bottom: 12px">
+          <label for="selection">Selection (posted as a quote)</label>
+          <textarea id="selection" rows="4" placeholder="No selection captured"></textarea>
+        </div>
+
+        <div style="margin-bottom: 12px">
+          <label for="comment">Comment</label>
+          <textarea id="comment" rows="3" placeholder="Why this is worth a look. Also steers the AI summary."></textarea>
+        </div>
+
+        <div style="margin-bottom: 12px">
+          <label class="check"><input type="checkbox" id="summarize" /> Summarize with AI (Pi, runs locally)</label>
+          <p id="summarize-hint" class="hint" hidden></p>
+        </div>
+
+        <div style="margin-bottom: 14px">
+          <label for="channel">Channel</label>
+          <div class="row">
+            <select id="channel" class="grow"></select>
+            <button type="button" id="refresh-channels" title="Reload channels from Buzz">Refresh</button>
+          </div>
+        </div>
+
+        <button type="submit" id="send" class="primary" style="width: 100%">Send</button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      <details id="preview" hidden>
+        <summary class="hint">Posted message</summary>
+        <pre id="preview-text"></pre>
+      </details>
+    </main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

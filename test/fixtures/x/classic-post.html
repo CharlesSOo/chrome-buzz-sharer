@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Synthetic classic X post</title></head>
+<!--
+  Hand-written fixture modelled on X's classic (logged-in, React Native Web) DOM: the data-testid
+  hooks the Tweet Markdown scraper reads. Not a capture of a real post.
+-->
+<body>
+<main>
+<article data-testid="tweet" tabindex="-1" role="article">
+  <div>
+    <div data-testid="User-Name">
+      <div><a href="/alice_example" role="link"><div dir="ltr"><span>Alice 𝗘𝘅𝗮𝗺𝗽𝗹𝗲</span></div></a></div>
+      <div><a href="/alice_example" role="link" tabindex="-1"><div dir="ltr"><span>@alice_example</span></div></a></div>
+      <div><a href="/alice_example/status/1866000000000000000" role="link"><time datetime="2024-12-09T10:00:00.000Z">Dec 9</time></a></div>
+    </div>
+    <div data-testid="tweetText" dir="auto" lang="en"><span>Shipping the </span><span>𝗯𝗶𝗴</span><span> release today </span><img alt="🚀" src="https://abs-0.twimg.com/emoji/v2/svg/1f680.svg"><span> details below</span></div>
+    <div data-testid="tweetPhoto"><img alt="Image" src="https://pbs.twimg.com/media/GeAAAAAAAAAAAAA?format=jpg&amp;name=small"></div>
+    <div data-testid="tweetPhoto"><img alt="Image" src="https://pbs.twimg.com/media/GeBBBBBBBBBBBBB?format=png&amp;name=900x900"></div>
+    <div data-testid="card.wrapper">
+      <a href="https://t.co/abc123" role="link">
+        <div dir="auto"><span>example.com</span></div>
+        <div dir="auto"><span>Release notes: what changed in 2.0</span></div>
+      </a>
+    </div>
+    <div role="link" tabindex="0">
+      <div data-testid="User-Name">
+        <div><span>Bob Builder</span></div>
+        <div><span>@bob</span></div>
+      </div>
+      <div data-testid="tweetText" dir="auto"><span>Can we fix it? Yes we can.</span></div>
+      <div data-testid="tweetPhoto"><img alt="Image" src="https://pbs.twimg.com/media/QQQQQQQQQQQQQQQ?format=jpg&amp;name=small"></div>
+      <a href="/bob/status/1865000000000000000"><time datetime="2024-12-05T08:00:00.000Z">Dec 5</time></a>
+    </div>
+    <div role="group" aria-label="12 replies, 6 reposts, 166 likes, 3 bookmarks, 9876 views">
+      <button aria-label="12 Replies. Reply" data-testid="reply"><span>12</span></button>
+      <button aria-label="166 Likes. Like" data-testid="like"><span>166</span></button>
+    </div>
+  </div>
+</article>
+</main>
+</body>
+</html>

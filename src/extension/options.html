@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Buzz Sharer settings</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      main { max-width: 560px; }
+      section { display: flex; flex-direction: column; gap: 6px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Buzz Sharer settings</h1>
+
+      <section class="card">
+        <label for="channel-name">Default channel</label>
+        <div class="row">
+          <input type="text" id="channel-name" class="grow" spellcheck="false" />
+          <button type="button" id="resolve">Resolve</button>
+        </div>
+        <p class="hint">Resolved through <code>buzz channels search --exact</code>; the name and UUID are stored together.</p>
+        <p id="channel-id" class="page-url"></p>
+        <div id="channel-choices" hidden></div>
+      </section>
+
+      <section class="card">
+        <label class="check"><input type="checkbox" id="summarize-default" /> Summarize with AI by default</label>
+        <label for="pi-model" style="margin-top: 8px">Pi model</label>
+        <input type="text" id="pi-model" spellcheck="false" placeholder="Empty: Pi's default model" />
+        <p class="hint">Passed as <code>pi --model</code>, for example <code>sonnet</code> or <code>anthropic/claude-sonnet-5-5</code>.</p>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2 class="grow">Native host</h2>
+          <button type="button" id="doctor">Test connection</button>
+        </div>
+        <div id="doctor-result" class="hint"></div>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      <p class="hint">Extension ID: <code id="ext-id"></code></p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

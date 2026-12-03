@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Buzz Sharer",
+  "description": "Send the current page, selection or link to a Buzz channel, with an optional local AI summary from Pi.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "sidePanel",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Send to Buzz"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Capture this page and open Buzz Sharer"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "x-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzp6T1SJrf8sPM7QguWEu+FiFX+OGiMgB75qPEmq7p8FLgp1InEH3w7prLHNDpAhd/2XZQyItU+/70ShkEhCpQCA2FiP91WJsikSzaou9Fy4wxV1uQ3JvV6VQgaWGW0lvxH4k6/M5OQseqPh4W5hJYhQvHaF6yTa/vo5IWNVfLrII1nTF4fcgm9OOc9mrvMftFQXiI6yc1A8P82yqpeOL/FvqUVI9d1OT2a+F3PbAspmwZNG0TE9z8ZN7exKm4Ot8J5qFwi9KlSBvDgXRprXYv+JjsNVLvGvryISWlvV6f3wofFHYDERPdssq+dxzhU/Q000e+GFQOMMdOHhNmraDGQIDAQAB"
+}
